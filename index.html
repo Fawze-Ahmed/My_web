@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maderaa | المجموعة الاستشارية العالمية للتحول الرقمي</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --accent: #22d3ee;
+            --gold: #fbbf24;
+            --bg: #020617;
+            --card-bg: rgba(15, 23, 42, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(255, 255, 255, 0.03);
+            --header-height: 80px;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior: smooth; }
+        body { background: var(--bg); color: #f1f5f9; font-family: 'Cairo', sans-serif; overflow-x: hidden; line-height: 1.6; }
+        body.en { font-family: 'Poppins', sans-serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Header & Navigation */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 5000;
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+        }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+        /* Hero Slider */
+        .hero-section { 
+            height: 100vh;
+            width: 100%; 
+            position: relative; 
+            padding-top: var(--header-height);
+            box-sizing: border-box;
+            }
+        .swiper { 
+            width: 100%; 
+            height: calc(100vh - var(--header-height)); 
+        }
+        .hero-slide { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; overflow: hidden; }
+        .hero-slide img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3) contrast(1.2); transform: scale(1.1); transition: 10s; }
+        .swiper-slide-active img { transform: scale(1); }
+        .hero-content { position: relative; z-index: 10; max-width: 1000px; padding: 0 20px; }
+        .hero-content h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.1; margin-bottom: 25px; }
+        .hero-content h1 span { color: var(--accent); text-shadow: 0 0 30px rgba(34, 211, 238, 0.5); }
+        .hero-content p { font-size: 1.3rem; color: #cbd5e1; margin-bottom: 40px; max-width: 700px; margin-inline: auto; }
+        
+
+        /* Grids & Cards Setup */
+        .section-padding { padding: 100px 5%; }
+        .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { font-size: 3.5rem; font-weight: 900; margin-bottom: 15px; }
+        .section-title h2 span { color: var(--accent); }
+        .section-title p { color: #94a3b8; font-size: 1.1rem; }
+
+        /* Card Type 1: Neon Glass */
+        .card-neon {
+            background: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: 15px;
+            transition: 0.4s; position: relative; overflow: hidden; height: 100%;
+        }
+        .card-neon:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 0 25px rgba(34, 211, 238, 0.2); }
+        .card-neon i { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; }
+        .card-neon h3 { font-size: 1.2rem; margin-bottom: 12px; color: #fff; }
+        .card-neon p { font-size: 0.9rem; color: #94a3b8; }
+
+        /* Card Type 2: Hexagon */
+        .hexagon-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 50px 0; }
+        .hexagon {
+            width: 280px; height: 320px; background: var(--card-bg);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 40px; transition: 0.5s; border: 1px solid var(--border);
+        }
+        .hexagon:hover { background: var(--primary); transform: translateY(-15px); }
+        .hexagon i { font-size: 3rem; margin-bottom: 15px; }
+
+        /* Card Type 3: 3D Flip */
+        .card-3d { perspective: 1000px; height: 350px; }
+        .card-3d-inner { 
+            position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; 
+        }
+        .card-3d:hover .card-3d-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 30px; border-radius: 20px; border: 1px solid var(--border);
+        }
+        .card-front { background: rgba(30, 41, 59, 0.8); }
+        .card-back { background: var(--primary); transform: rotateY(180deg); }
+
+        /* Filtering System */
+        .filter-nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+        .filter-btn { 
+            background: transparent; border: 1px solid var(--border); color: #fff; padding: 12px 30px; 
+            border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: 700; font-size: 14px;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 15px var(--primary); }
+
+        /* Content Sections */
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Improved Contact Form */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+        .contact-info-card { background: linear-gradient(135deg, var(--primary), #312e81); padding: 50px; border-radius: 30px; }
+        .contact-form-box { background: var(--card-bg); padding: 50px; border-radius: 30px; border: 1px solid var(--border); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--accent); font-weight: 700; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 15px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); 
+            border-radius: 12px; color: #fff; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(34, 211, 238, 0.2); }
+        
+        .btn-main {
+            background: var(--primary); color: #fff; padding: 15px 30px; border: none; border-radius: 10px;
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--accent); color: var(--bg); }
+
+        /* Mega Footer */
+        footer { background: #010413; padding: 100px 5% 50px; border-top: 1px solid var(--border); position: relative; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; margin-bottom: 80px; }
+        .footer-about .logo { margin-bottom: 25px; }
+        .footer-links h4 { color: #fff; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 12px; }
+        .footer-links ul li a { color: #94a3b8; text-decoration: none; transition: 0.3s; }
+        .footer-links ul li a:hover { color: var(--accent); padding-inline-start: 5px; }
+        .footer-contact p { display: flex; align-items: center; gap: 15px; color: #94a3b8; margin-bottom: 15px; }
+        .footer-contact i { color: var(--accent); font-size: 1.2rem; }
+        .footer-bottom { border-top: 1px solid var(--border); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; color: #475569; font-size: 14px; }
+ 
+        
+        /* Floating Elements */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; color: #fff; z-index: 10000; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { transform: scale(1); } }
+
+        /* Responsive */
+        @media (max-width: 1200px) { .grid-6 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .grid-6, .grid-4, .grid-3, .footer-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .hexagon { width: 100%; clip-path: none; border-radius: 20px; height: auto; }
+        }
+
+    </style>
+</head>
+<body id="body-main">
+
+    <header>
+        <div class="logo">MADERAA</div>
+        <ul class="nav-links">
+            <li><a onclick="navigateTo('home')" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+            <li><a onclick="navigateTo('ecom-services')" data-ar="خدمات التجارة" data-en="E-Com Services">خدمات التجارة</a></li>
+            <li><a onclick="navigateTo('digital-transformation')" data-ar="التحول الرقمي" data-en="Digital Transformation">التحول الرقمي</a></li>
+            <li><a onclick="navigateTo('ai-data')" data-ar="الذكاء الاصطناعي" data-en="AI & Data">الذكاء الاصطناعي</a></li>
+            <li><a onclick="navigateTo('contact')" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+        </ul>
+        <div style="display:flex; gap:10px;">
+            <button class="filter-btn" style="padding: 8px 20px;" onclick="toggleLanguage()" id="lang-btn">English</button>
+        </div>
+    </header>
+
+    <div id="main-wrapper">
+        <section id="home" class="page-content active">
+            <div class="swiper hero-slider">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide hero-slide">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000" alt="Tech">
+                        <div class="hero-content" data-aos="zoom-out">
+                            <h1 data-ar="نصمم <span>مستقبل</span> التجارة الرقمية" data-en="Designing the <span>Future</span> of E-Commerce">نصمم <span>مستقبل</span> التجارة الرقمية</h1>
+                            <p data-ar="نقدم استشارات متخصصة في إنشاء وتطوير وإدارة مشاريع التجارة الإلكترونية وفق أحدث المعايير العالمية." data-en="Expert consulting for building and managing e-commerce projects with global standards.">نقدم استشارات متخصصة في إنشاء وتطوير وإدارة مشاريع التجارة الإلكترونية وفق أحدث المعايير العالمية.</p>
+                            <button class="filter-btn active" onclick="navigateTo('contact')" data-ar="احجز استشارة مجانية" data-en="Book Free Consultation">احجز استشارة مجانية</button>
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000" alt="AI">
+                        <div class="hero-content">
+                            <h1 data-ar="الذكاء الاصطناعي <span>يقود</span> استثماراتك" data-en="AI <span>Drives</span> Your Investments">الذكاء الاصطناعي <span>يقود</span> استثماراتك</h1>
+                            <p data-ar="نستخدم تقنيات تحليل البيانات والتنبؤ بالطلب لضمان أعلى عائد على الاستثمار لمشروعك." data-en="We use data analytics and demand forecasting to ensure the highest ROI for your project.">نستخدم تقنيات تحليل البيانات والتنبؤ بالطلب لضمان أعلى عائد على الاستثمار لمشروعك.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="section-padding">
+                <div class="section-title" data-aos="fade-up">
+                    <h2 data-ar="الاستشارات <span>الاستراتيجية</span>" data-en="Strategic <span>Consulting</span>">الاستشارات <span>الاستراتيجية</span></h2>
+                    <p data-ar="المحور الأساسي لأي مشروع رقمي ناجح" data-en="The core foundation of any successful digital project">المحور الأساسي لأي مشروع رقمي ناجح</p>
+                </div>
+                <div class="hexagon-grid">
+                    <div class="hexagon" data-aos="flip-left">
+                        <i class="fas fa-search-dollar fa-3x" style="color:var(--accent);"></i>
+                        <h3 data-ar="دراسة السوق" data-en="Market Research">دراسة السوق</h3>
+                        <p data-ar="تحليل المنافسين وسلوك العملاء." data-en="Competitor analysis and customer behavior.">تحليل المنافسين وسلوك العملاء.</p>
+                    </div>
+                    <div class="hexagon" data-aos="flip-left" data-aos-delay="100">
+                        <i class="fas fa-chart-pie fa-3x" style="color:var(--gold);"></i>
+                        <h3 data-ar="جدوى اقتصادية" data-en="Feasibility Study">جدوى اقتصادية</h3>
+                        <p data-ar="تحليل ROI ونقطة التعادل." data-en="ROI analysis and break-even point.">تحليل ROI ونقطة التعادل.</p>
+                    </div>
+                    <div class="hexagon" data-aos="flip-left" data-aos-delay="200">
+                        <i class="fas fa-rocket fa-3x" style="color:var(--accent);"></i>
+                        <h3 data-ar="خطة النمو" data-en="Growth Plan">خطة النمو</h3>
+                        <p data-ar="توسيع الأسواق والتجارة عبر الحدود." data-en="Market expansion and cross-border trade.">توسيع الأسواق والتجارة عبر الحدود.</p>
+                    </div>
+                    <div class="hexagon" data-aos="flip-left" data-aos-delay="300">
+                        <i class="fas fa-microchip fa-3x" style="color:var(--gold);"></i>
+                        <h3 data-ar="التحول الرقمي" data-en="Digital Transformation">التحول الرقمي</h3>
+                        <p data-ar="خارطة طريق للمؤسسات الكبرى." data-en="Digital roadmap for major enterprises.">خارطة طريق للمؤسسات الكبرى.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-padding" style="background: rgba(15, 23, 42, 0.3);">
+                <div class="section-title">
+                    <h2 data-ar="حلول <span>متكاملة</span>" data-en="Integrated <span>Solutions</span>">حلول <span>متكاملة</span></h2>
+                </div>
+                <div class="grid-6">
+                    <div class="card-neon" data-aos="fade-up">
+                        <i class="fas fa-shopping-basket"></i>
+                        <h3 data-ar="اختيار المنتجات" data-en="Product Selection">اختيار المنتجات</h3>
+                        <p data-ar="تحليل المنتجات الأكثر ربحية وطلباً." data-en="Analyzing the most profitable products.">تحليل المنتجات الأكثر ربحية وطلباً.</p>
+                    </div>
+                    <div class="card-neon" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-truck-loading"></i>
+                        <h3 data-ar="سلاسل التوريد" data-en="Supply Chain">سلاسل التوريد</h3>
+                        <p data-ar="تأمين موردين محليين وعالميين." data-en="Sourcing local and global suppliers.">تأمين موردين محليين وعالميين.</p>
+                    </div>
+                    <div class="card-neon" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3 data-ar="البنية التقنية" data-en="Technical Infra">البنية التقنية</h3>
+                        <p data-ar="اختيار المنصة وتصميم السيرفرات." data-en="Platform selection and server design.">اختيار المنصة وتصميم السيرفرات.</p>
+                    </div>
+                    <div class="card-neon" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3 data-ar="الأمن السيبراني" data-en="Cyber Security">الأمن السيبراني</h3>
+                        <p data-ar="حماية بيانات العملاء ومكافحة الاختراق." data-en="Data protection and anti-hacking.">حماية بيانات العملاء ومكافحة الاختراق.</p>
+                    </div>
+                    <div class="card-neon" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-user-check"></i>
+                        <h3 data-ar="تجربة المستخدم" data-en="UX Design">تجربة المستخدم</h3>
+                        <p data-ar="زيادة معدل التحويل CRO." data-en="Conversion Rate Optimization.">زيادة معدل التحويل CRO.</p>
+                    </div>
+                    <div class="card-neon" data-aos="fade-up" data-aos-delay="500">
+                        <i class="fas fa-brain"></i>
+                        <h3 data-ar="تسويق ذكي" data-en="AI Marketing">تسويق ذكي</h3>
+                        <p data-ar="حملات مبنية على سلوك المستخدم." data-en="Behavior-based marketing campaigns.">حملات مبنية على سلوك المستخدم.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecom-services" class="page-content">
+            <div class="section-padding">
+                <div class="section-title">
+                    <h2 data-ar="خدمات <span>التجارة الإلكترونية</span>" data-en="E-Commerce <span>Services</span>">خدمات <span>التجارة الإلكترونية</span></h2>
+                </div>
+                <div class="filter-nav">
+                    <button class="filter-btn active" onclick="filterServices('all')">الكل</button>
+                    <button class="filter-btn" onclick="filterServices('strategy')">استراتيجية</button>
+                    <button class="filter-btn" onclick="filterServices('ops')">عمليات</button>
+                    <button class="filter-btn" onclick="filterServices('tech')">تقنية</button>
+                </div>
+                
+                <div class="grid-4" id="services-container">
+                    <div class="card-3d filter-item strategy">
+                        <div class="card-3d-inner">
+                            <div class="card-front"><i class="fas fa-lightbulb fa-3x"></i><h3 data-ar="تطوير نموذج العمل" data-en="Business Model">تطوير نموذج العمل</h3></div>
+                            <div class="card-back"><p data-ar="تحديد الدروبشيبينغ، الماركت بليس، أو الاشتراكات بما يناسب ميزانيتك." data-en="Sourcing, dropshipping, marketplace or subscription models.">تحديد الدروبشيبينغ، الماركت بليس، أو الاشتراكات بما يناسب ميزانيتك.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-3d filter-item ops">
+                        <div class="card-3d-inner">
+                            <div class="card-front"><i class="fas fa-boxes fa-3x"></i><h3 data-ar="إدارة المخزون" data-en="Inventory MGMT">إدارة المخزون</h3></div>
+                            <div class="card-back"><p data-ar="أنظمة تتبع المستودعات والباركود وحركة المنتجات بدقة." data-en="Precise warehouse tracking and barcode systems.">أنظمة تتبع المستودعات والباركود وحركة المنتجات بدقة.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-3d filter-item tech">
+                        <div class="card-3d-inner">
+                            <div class="card-front"><i class="fas fa-credit-card fa-3x"></i><h3 data-ar="تكامل بوابات الدفع" data-en="Payment Gateways">تكامل بوابات الدفع</h3></div>
+                            <div class="card-back"><p data-ar="ربط Stripe, PayPal, Apple Pay وأنظمة الدفع المحلية." data-en="Integrating Stripe, PayPal, Apple Pay and local systems.">ربط Stripe, PayPal, Apple Pay وأنظمة الدفع المحلية.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-3d filter-item tech">
+                        <div class="card-3d-inner">
+                            <div class="card-front"><i class="fas fa-cogs fa-3x"></i><h3 data-ar="لوحة تحكم احترافية" data-en="Dashboard">لوحة تحكم احترافية</h3></div>
+                            <div class="card-back"><p data-ar="تصميم واجهة إدارة كاملة للطلبات، العملاء، والتقارير المالية." data-en="Complete UI for managing orders, customers and finance.">تصميم واجهة إدارة كاملة للطلبات، العملاء، والتقارير المالية.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="digital-transformation" class="page-content">
+            <div class="section-padding">
+                <div class="section-title">
+                    <h2 data-ar="التحول <span>الرقمي والبرمجيات</span>" data-en="Digital <span>Transformation & Dev</span>">التحول <span>الرقمي والبرمجيات</span></h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card-neon">
+                        <i class="fas fa-sitemap"></i>
+                        <h3 data-ar="الاستراتيجية الرقمية" data-en="Digital Strategy">الاستراتيجية الرقمية</h3>
+                        <ul>
+                            <li data-ar="تقييم مستوى التحول الرقمي" data-en="Assessment">تقييم مستوى التحول الرقمي</li>
+                            <li data-ar="إعداد خارطة الطريق" data-en="Roadmap">إعداد خارطة الطريق</li>
+                            <li data-ar="ابتكار نماذج أعمال جديدة" data-en="Innovation">ابتكار نماذج أعمال جديدة</li>
+                        </ul>
+                    </div>
+                    <div class="card-neon">
+                        <i class="fas fa-code-branch"></i>
+                        <h3 data-ar="تطوير الأنظمة المؤسسية" data-en="Enterprise Systems">تطوير الأنظمة المؤسسية</h3>
+                        <ul>
+                            <li>ERP & CRM Systems</li>
+                            <li>HRM Solutions</li>
+                            <li>SaaS Platform Development</li>
+                        </ul>
+                    </div>
+                    <div class="card-neon">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3 data-ar="تطوير التطبيقات" data-en="App Development">تطوير التطبيقات</h3>
+                        <ul>
+                            <li>iOS & Android Native</li>
+                            <li>Cross-platform Apps</li>
+                            <li>Web Applications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-data" class="page-content">
+             <div class="section-padding">
+                <div class="section-title">
+                    <h2 data-ar="الذكاء الاصطناعي <span>وتحليل البيانات</span>" data-en="AI & <span>Data Analytics</span>">الذكاء الاصطناعي <span>وتحليل البيانات</span></h2>
+                </div>
+                <div class="grid-4">
+                    <div class="card-neon">
+                        <i class="fas fa-brain"></i>
+                        <h3 data-ar="التنبؤ بالطلب" data-en="Demand Prediction">التنبؤ بالطلب</h3>
+                        <p data-ar="استخدام AI لتوقع احتياجات السوق." data-en="Using AI to predict market needs."></p>
+                    </div>
+                    <div class="card-neon">
+                        <i class="fas fa-robot"></i>
+                        <h3 data-ar="روبوتات المحادثة" data-en="AI Chatbots">روبوتات المحادثة</h3>
+                        <p data-ar="دعم عملاء ذكي على مدار الساعة." data-en="Smart 24/7 customer support."></p>
+                    </div>
+                    <div class="card-neon">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 data-ar="تحليل السلوك" data-en="Behavior Analysis">تحليل السلوك</h3>
+                        <p data-ar="فهم رحلة العميل بالبيانات الضخمة." data-en="Understanding customer journey via Big Data."></p>
+                    </div>
+                    <div class="card-neon">
+                        <i class="fas fa-magic"></i>
+                        <h3 data-ar="تخصيص العروض" data-en="Dynamic Offers">تخصيص العروض</h3>
+                        <p data-ar="عروض مخصصة لكل عميل آلياً." data-en="Automated personalized offers."></p>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <section id="contact" class="page-content">
+            <div class="section-padding">
+                <div class="contact-wrapper">
+                    <div class="contact-info-card" data-aos="fade-right">
+                        <h2 data-ar="لنبدأ رحلتك الرقمية" data-en="Let's Start Your Journey">لنبدأ رحلتك الرقمية</h2>
+                        <p data-ar="تواصل مع خبراء ماديرا اليوم للحصول على استشارة متخصصة." data-en="Get in touch with Maderaa experts for specialized consulting.">تواصل مع خبراء ماديرا اليوم للحصول على استشارة متخصصة.</p>
+                        <div class="footer-contact" style="margin-top:40px;">
+                            <p><i class="fas fa-map-marker-alt"></i> <span data-ar="أبوظبي، الإمارات العربية المتحدة" data-en="Abu Dhabi, UAE">أبوظبي، الإمارات العربية المتحدة</span></p>
+                            <p><i class="fas fa-phone"></i> +971 56 662 8283</p>
+                            <p><i class="fas fa-envelope"></i> info@maderaa.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-form-box" data-aos="fade-left">
+                        <form id="contactForm" onsubmit="event.preventDefault(); alert('Success!');">
+                            <div class="grid-2" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                                <div class="form-group">
+                                    <label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                                    <input type="text" placeholder="Fawzy Ahmed..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-ar="البريد الإلكتروني" data-en="Email Address">البريد الإلكتروني</label>
+                                    <input type="email" placeholder="email@domain.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label data-ar="نوع الخدمة المطلوبة" data-en="Service Type">نوع الخدمة المطلوبة</label>
+                                <select>
+                                    <option data-ar="تجارة إلكترونية" data-en="E-Commerce">تجارة إلكترونية</option>
+                                    <option data-ar="التحول الرقمي" data-en="Digital Transformation">التحول الرقمي</option>
+                                    <option data-ar="أتمتة العمليات RPA" data-en="Business Automation">أتمتة العمليات RPA</option>
+                                    <option data-ar="تطوير برمجيات مخصصة" data-en="Custom Software">تطوير برمجيات مخصصة</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-ar="تفاصيل المشروع" data-en="Project Details">تفاصيل المشروع</label>
+                                <textarea rows="5" placeholder="اكتب لنا نبذة عن مشروعك..."></textarea>
+                            </div>
+                            <button type="submit" class="filter-btn active" style="width:100%; padding: 18px;" data-ar="إرسال الطلب الآن" data-en="Send Request Now">إرسال الطلب الآن</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="page-content">
+    <div class="section-padding">
+        <div class="section-title">
+            <h2 data-ar="تواصل <span>معنا</span>" data-en="Contact <span>Us</span>">تواصل <span>معنا</span></h2>
+        </div>
+        
+        <div style="max-width: 600px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--border); backdrop-filter: blur(10px);">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <input type="text" id="nameInput" placeholder="الاسم" data-ar-placeholder="الاسم" data-en-placeholder="Full Name" required 
+                           style="width:100%; padding:15px; margin-bottom:15px; background:rgba(0,0,0,0.2); border:1px solid var(--border); color:#fff; border-radius:10px; outline: none;">
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" id="emailInput" placeholder="البريد الإلكتروني" data-ar-placeholder="البريد الإلكتروني" data-en-placeholder="Email Address" required
+                           style="width:100%; padding:15px; margin-bottom:15px; background:rgba(0,0,0,0.2); border:1px solid var(--border); color:#fff; border-radius:10px; outline: none;">
+                </div>
+
+                <div class="form-group">
+                    <textarea id="messageInput" rows="5" placeholder="تفاصيل طلبك" data-ar-placeholder="تفاصيل طلبك" data-en-placeholder="Message Details" required
+                              style="width:100%; padding:15px; margin-bottom:15px; background:rgba(0,0,0,0.2); border:1px solid var(--border); color:#fff; border-radius:10px; outline: none; resize: none;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-main" style="width:100%; cursor: pointer;">
+                    <span data-ar="إرسال الطلب" data-en="Send Message">إرسال الطلب</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+    </div> 
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">MADERAA</div>
+                <p data-ar="المجموعة الاستشارية الرائدة في الشرق الأوسط للتحول الرقمي وتطوير أعمال التجارة الإلكترونية بالاعتماد على الذكاء الاصطناعي." data-en="The leading consulting group in the Middle East for digital transformation and AI-driven e-commerce.">المجموعة الاستشارية الرائدة في الشرق الأوسط للتحول الرقمي وتطوير أعمال التجارة الإلكترونية بالاعتماد على الذكاء الاصطناعي.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+                <ul>
+                    <li><a onclick="navigateTo('home')" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li><a onclick="navigateTo('ecom-services')" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+                    <li><a onclick="navigateTo('contact')" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-ar="الخدمات" data-en="Services">الخدمات</h4>
+                <ul>
+                    <li data-ar="دراسات الجدوى" data-en="Feasibility">دراسات الجدوى</li>
+                    <li data-ar="الأتمتة" data-en="Automation">الأتمتة</li>
+                    <li data-ar="الأمن السيبراني" data-en="Cyber Security">الأمن السيبراني</li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
+                <p><i class="fas fa-map-marker-alt"></i> <span data-ar="أبوظبي، الإمارات" data-en="Abu Dhabi, UAE">أبوظبي، الإمارات</span></p>
+                <p><i class="fas fa-phone"></i> +971 56 662 8283</p>
+                <div style="display:flex; gap:15px; margin-top:20px;">
+                    <a href="#" style="color:#fff; font-size:20px;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" style="color:#fff; font-size:20px;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color:#fff; font-size:20px;"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Maderaa Consulting Group. All Rights Reserved.</p>
+            <p data-ar="صنع بكل فخر في الإمارات" data-en="Proudly made in UAE">صنع بكل فخر في الإمارات</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/971566628283" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialization
+        AOS.init({ duration: 1000, once: true });
+
+        const swiper = new Swiper('.hero-slider', {
+            loop: true,
+            autoplay: { delay: 5000 },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            effect: 'fade'
+        });
+
+        // Navigation Logic
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update Active Link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) link.classList.add('active');
+            });
+            window.scrollTo(0,0);
+        }
+
+        // Language Logic - FIXED 
+        let currentLang = 'ar';
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.getElementById('root-html');
+            const body = document.getElementById('body-main');
+            const btn = document.getElementById('lang-btn');
+
+            if (currentLang === 'en') {
+                html.dir = 'ltr';
+                html.lang = 'en';
+                body.classList.add('en');
+                btn.innerText = 'العربية';
+            } else {
+                html.dir = 'rtl';
+                html.lang = 'ar';
+                body.classList.remove('en');
+                btn.innerText = 'English';
+            }
+
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                // Use innerHTML instead of innerText to support <span> tags
+                el.innerHTML = text;
+            });
+
+            // Update placeholders
+            document.querySelectorAll('input, textarea').forEach(el => {
+                if(currentLang === 'en') {
+                    if(el.placeholder === 'الاسم الكامل') el.placeholder = 'Full Name';
+                }
+            });
+        }
+
+        // Service Filter Logic
+        function filterServices(category) {
+            const items = document.querySelectorAll('.filter-item');
+            const btns = document.querySelectorAll('.filter-nav .filter-btn');
+            
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if(category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+
+
+
+        // وظيفة معالجة إرسال النموذج
+function handleContactSubmit(event) {
+    event.preventDefault();
+    const currentLang = document.documentElement.lang || 'ar';
+    const msg = currentLang === 'ar' ? 'تم استلام طلبك بنجاح!' : 'Your message has been sent successfully!';
+    alert(msg);
+    event.target.reset();
+}
+
+// وظيفة تحديث الـ Placeholders عند تغيير اللغة
+function updateContactPlaceholders(lang) {
+    const inputs = document.querySelectorAll('#contactForm [data-ar-placeholder]');
+    inputs.forEach(input => {
+        const placeholder = lang === 'ar' ? input.getAttribute('data-ar-placeholder') : input.getAttribute('data-en-placeholder');
+        input.setAttribute('placeholder', placeholder);
+    });
+}
+
+// يمكنك استدعاء updateContactPlaceholders(lang) داخل وظيفة تبديل اللغة الموجودة مسبقاً في موقعك
+    </script>
+</body>
+</html>
